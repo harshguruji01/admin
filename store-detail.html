@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting to GuruStore...</title>
+  <script>
+    // Bridge redirect from admin domain to store domain
+    const targetUrl = 'https://store.webguruji.online/store-detail.html' + window.location.search + window.location.hash;
+    window.location.replace(targetUrl);
+  </script>
+</head>
+<body style="background:#0b0f19;color:#e2e8f0;font-family:sans-serif;text-align:center;padding:50px;">
+  <h2>Redirecting to App Details on GuruStore...</h2>
+  <p>If not redirected automatically, <a id="fallback-link" href="https://store.webguruji.online/store-detail.html" style="color:#38bdf8;">click here</a>.</p>
+  <script>
+    document.getElementById('fallback-link').href = 'https://store.webguruji.online/store-detail.html' + window.location.search;
+  </script>
+</body>
+</html>

@@ -312,7 +312,7 @@ function renderAppList(filter) {
             <td>${app.downloads || 0}</td>
             <td>
                 <div style="display:flex; align-items:center; gap: 6px;">
-                    <a href="store-detail.html?slug=${encodeURIComponent(app.slug)}" target="_blank" style="color:#38bdf8; font-size: 0.85rem; text-decoration:none; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    <a href="https://store.webguruji.online/store-detail.html?id=${encodeURIComponent(app.id || app.slug)}&slug=${encodeURIComponent(app.slug)}" target="_blank" style="color:#38bdf8; font-size: 0.85rem; text-decoration:none; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                         /store-detail.html?slug=${app.slug}
                     </a>
                     <button class="action-btn" onclick="copyAppUrl('${app.slug}')" title="Copy App Link" style="color: var(--primary);">
@@ -347,7 +347,7 @@ function getPlatformIcon(platform) {
 }
 
 window.copyAppUrl = function(slug) {
-    const fullUrl = `${window.location.origin}/store-detail.html?slug=${encodeURIComponent(slug)}`;
+    const fullUrl = `https://store.webguruji.online/store-detail.html?id=${encodeURIComponent(app.id || slug)}&slug=${encodeURIComponent(slug)}`;
     navigator.clipboard.writeText(fullUrl).then(() => {
         showToast("App URL copied: " + fullUrl, "success");
     }).catch(() => {
@@ -764,7 +764,7 @@ async function handleUpload(e) {
         document.getElementById('progress-item-db').querySelector('.pct').style.color = "var(--success)";
 
         // Dedicated URL for this app
-        const appDedicatedUrl = `${window.location.origin}/store-detail.html?slug=${encodeURIComponent(slug)}`;
+        const appDedicatedUrl = `https://store.webguruji.online/store-detail.html?id=${encodeURIComponent(cleanEditId || slug)}&slug=${encodeURIComponent(slug)}`;
 
         setTimeout(async () => {
             overlay.classList.remove('active');
@@ -777,7 +777,7 @@ async function handleUpload(e) {
 
             if (successCard && urlInput && visitBtn) {
                 urlInput.value = appDedicatedUrl;
-                visitBtn.href = `store-detail.html?slug=${encodeURIComponent(slug)}`;
+                visitBtn.href = appDedicatedUrl;
                 successCard.style.display = 'block';
                 successCard.scrollIntoView({ behavior: 'smooth' });
             }
