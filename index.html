@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
 
   <style>
@@ -4700,6 +4700,10 @@
               <span>🕒</span>
               <span id="live-clock">--:--:--</span>
             </div>
+            <button type="button" class="cc-btn" onclick="ccCycleAccent()" title="Switch Fernly Accent Color">
+              <span id="cc-accent-dot" style="width:12px;height:12px;border-radius:999px;background:var(--fy-a);display:inline-block;"></span>
+              <span>Accent</span>
+            </button>
             <button type="button" class="cc-btn" onclick="ccToggleTheme()" title="Switch Dark / Light Theme">
               <span id="cc-theme-icon">☀️</span>
               <span id="cc-theme-label">Light</span>
@@ -7246,10 +7250,8 @@
           <span id="modal-publish-status" style="color:#a5b4fc; font-weight:600;">Publishing books...</span>
           <span id="modal-publish-pct" style="color:#10b981; font-weight:700;">0%</span>
         </div>
-        <div style="height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden;">
-          <div id="modal-publish-bar"
-            style="height:100%; width:0%; background:linear-gradient(90deg, #10b981, #06b6d4); transition:width 0.2s;">
-          </div>
+        <div class="hg-flux-track">
+          <div id="modal-publish-bar" class="hg-flux-fill" style="width:0%;"></div>
         </div>
       </div>
     </div>

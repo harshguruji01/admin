@@ -8,6 +8,30 @@
 
   var THEME_KEY = 'hg_admin_theme';
   var SIDEBAR_KEY = 'hg_admin_sidebar_collapsed';
+  var ACCENT_KEY = 'hg_admin_accent';
+  var ACCENTS = [
+    { name: 'Fernly Teal', hex: '#1F9E8F' },
+    { name: 'Logo Blue', hex: '#1070F0' },
+    { name: 'Logo Purple', hex: '#7030D0' },
+    { name: 'Logo Green', hex: '#30B050' },
+    { name: 'Logo Gold', hex: '#D97706' }
+  ];
+
+  function applyAccent(hex) {
+    var val = hex || ACCENTS[0].hex;
+    document.documentElement.style.setProperty('--fy-a', val);
+    try { localStorage.setItem(ACCENT_KEY, val); } catch (e) {}
+    var dot = document.getElementById('cc-accent-dot');
+    if (dot) dot.style.background = val;
+  }
+
+  window.ccCycleAccent = function () {
+    var cur = '';
+    try { cur = localStorage.getItem(ACCENT_KEY) || ACCENTS[0].hex; } catch (e) { cur = ACCENTS[0].hex; }
+    var idx = ACCENTS.findIndex(function (a) { return a.hex.toLowerCase() === cur.toLowerCase(); });
+    var next = ACCENTS[(idx + 1) % ACCENTS.length];
+    applyAccent(next.hex);
+  };
 
   function applyTheme(theme) {
     var t = theme === 'light' ? 'light' : 'dark';
@@ -147,6 +171,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     try {
       applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+      applyAccent(localStorage.getItem(ACCENT_KEY) || ACCENTS[0].hex);
       if (localStorage.getItem(SIDEBAR_KEY) === '1') {
         var sb = document.getElementById('cc-sidebar');
         if (sb) sb.classList.add('collapsed');
