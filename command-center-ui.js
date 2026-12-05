@@ -217,64 +217,111 @@
   var TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
   var ECOSYSTEM_PAGES = [
-    // Main Site (webguruji.online)
-    { domain: 'webguruji.online', key: 'webguruji.online/*', label: 'ALL Main Site Pages (Entire webguruji.online)', url: 'https://webguruji.online/' },
+    { domain: 'webguruji.online', key: 'webguruji.online/*', label: 'ALL Pages (Entire webguruji.online)', url: 'https://webguruji.online/' },
+    { domain: 'webguruji.online', key: 'webguruji.online/about.html', label: 'about.html', url: 'https://webguruji.online/about.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/admin.html', label: 'admin.html', url: 'https://webguruji.online/admin.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/adminapkupload.html', label: 'adminapkupload.html', url: 'https://webguruji.online/adminapkupload.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/adminbooks.html', label: 'adminbooks.html', url: 'https://webguruji.online/adminbooks.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/admin-chatbase.html', label: 'admin-chatbase.html', url: 'https://webguruji.online/admin-chatbase.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/admin-contacts.html', label: 'admin-contacts.html', url: 'https://webguruji.online/admin-contacts.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/admincontributors.html', label: 'admincontributors.html', url: 'https://webguruji.online/admincontributors.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/admin-requests.html', label: 'admin-requests.html', url: 'https://webguruji.online/admin-requests.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/ads.html', label: 'ads.html', url: 'https://webguruji.online/ads.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/ai.html', label: 'ai.html', url: 'https://webguruji.online/ai.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/ai-hub.html', label: 'ai-hub.html', url: 'https://webguruji.online/ai-hub.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/app.html', label: 'app.html', url: 'https://webguruji.online/app.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/appearance.html', label: 'appearance.html', url: 'https://webguruji.online/appearance.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/apply-contributor.html', label: 'apply-contributor.html', url: 'https://webguruji.online/apply-contributor.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/best.html', label: 'best.html', url: 'https://webguruji.online/best.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/books.html', label: 'books.html', url: 'https://webguruji.online/books.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/chat.html', label: 'chat.html', url: 'https://webguruji.online/chat.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/chat-app.html', label: 'chat-app.html', url: 'https://webguruji.online/chat-app.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/contact.html', label: 'contact.html', url: 'https://webguruji.online/contact.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/contributor.html', label: 'contributor.html', url: 'https://webguruji.online/contributor.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/cookie.html', label: 'cookie.html', url: 'https://webguruji.online/cookie.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/daily-life.html', label: 'daily-life.html', url: 'https://webguruji.online/daily-life.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/daily-special.html', label: 'daily-special.html', url: 'https://webguruji.online/daily-special.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/dashboard.html', label: 'dashboard.html', url: 'https://webguruji.online/dashboard.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/disclaimer.html', label: 'disclaimer.html', url: 'https://webguruji.online/disclaimer.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/education.html', label: 'education.html', url: 'https://webguruji.online/education.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/explore.html', label: 'explore.html', url: 'https://webguruji.online/explore.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/forgot-password.html', label: 'forgot-password.html', url: 'https://webguruji.online/forgot-password.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/free-tools.html', label: 'free-tools.html', url: 'https://webguruji.online/free-tools.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/gallery.html', label: 'gallery.html', url: 'https://webguruji.online/gallery.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/gaming.html', label: 'gaming.html', url: 'https://webguruji.online/gaming.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/gaming-hub.html', label: 'gaming-hub.html', url: 'https://webguruji.online/gaming-hub.html' },
     { domain: 'webguruji.online', key: 'webguruji.online/', label: 'Homepage (index.html)', url: 'https://webguruji.online/' },
-    { domain: 'webguruji.online', key: 'webguruji.online/best.html', label: 'Best of HarshGuruJi', url: 'https://webguruji.online/best.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/explore.html', label: 'Explore Directory', url: 'https://webguruji.online/explore.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/daily-special.html', label: 'Daily Special', url: 'https://webguruji.online/daily-special.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/daily-life.html', label: 'Daily Life Guides', url: 'https://webguruji.online/daily-life.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/insights.html', label: 'Tech Insights', url: 'https://webguruji.online/insights.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/about.html', label: 'About HarshGuruJi', url: 'https://webguruji.online/about.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/owner.html', label: 'Founder Profile', url: 'https://webguruji.online/owner.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/contact.html', label: 'Contact & Support', url: 'https://webguruji.online/contact.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/dashboard.html', label: 'User Dashboard', url: 'https://webguruji.online/dashboard.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/tools.html', label: 'Free Tools Suite', url: 'https://webguruji.online/tools.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/education.html', label: 'Education Hub', url: 'https://webguruji.online/education.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/gaming-hub.html', label: 'Gaming Hub', url: 'https://webguruji.online/gaming-hub.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/contributor.html', label: 'Contributors Team', url: 'https://webguruji.online/contributor.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/apply-contributor.html', label: 'Apply Contributor', url: 'https://webguruji.online/apply-contributor.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/verify-contributor.html', label: 'Golden Tick Verification', url: 'https://webguruji.online/verify-contributor.html' },
-    { domain: 'webguruji.online', key: 'webguruji.online/ads.html', label: 'Partner Ads', url: 'https://webguruji.online/ads.html' },
-
-    // AI Subdomain (ai.webguruji.online)
-    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/*', label: 'ALL AI Pages (Entire ai.webguruji.online)', url: 'https://ai.webguruji.online/' },
-    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/', label: 'GuruAI Chat Studio', url: 'https://ai.webguruji.online/' },
-    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/dashboard.html', label: 'GuruAI User Dashboard', url: 'https://ai.webguruji.online/dashboard.html' },
-    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/contact.html', label: 'GuruAI Contact', url: 'https://ai.webguruji.online/contact.html' },
-
-    // Books Subdomain (books.webguruji.online)
-    { domain: 'books.webguruji.online', key: 'books.webguruji.online/*', label: 'ALL Books Pages (Entire books.webguruji.online)', url: 'https://books.webguruji.online/' },
-    { domain: 'books.webguruji.online', key: 'books.webguruji.online/', label: 'NCERT Books Home', url: 'https://books.webguruji.online/' },
-    { domain: 'books.webguruji.online', key: 'books.webguruji.online/learning-hub.html', label: 'Learning Hub', url: 'https://books.webguruji.online/learning-hub.html' },
-    { domain: 'books.webguruji.online', key: 'books.webguruji.online/pdf-library.html', label: 'PDF Library', url: 'https://books.webguruji.online/pdf-library.html' },
-    { domain: 'books.webguruji.online', key: 'books.webguruji.online/gk-quiz.html', label: 'GK Quiz', url: 'https://books.webguruji.online/gk-quiz.html' },
-
-    // Store Subdomain (store.webguruji.online)
-    { domain: 'store.webguruji.online', key: 'store.webguruji.online/*', label: 'ALL Store Pages (Entire store.webguruji.online)', url: 'https://store.webguruji.online/' },
-    { domain: 'store.webguruji.online', key: 'store.webguruji.online/', label: 'App Store Catalog', url: 'https://store.webguruji.online/' },
-    { domain: 'store.webguruji.online', key: 'store.webguruji.online/store-detail.html', label: 'App Detail & Download', url: 'https://store.webguruji.online/store-detail.html' },
-
-    // ChatBase Subdomain (chat.webguruji.online)
-    { domain: 'chat.webguruji.online', key: 'chat.webguruji.online/*', label: 'ALL ChatBase Pages (Entire chat.webguruji.online)', url: 'https://chat.webguruji.online/' },
-    { domain: 'chat.webguruji.online', key: 'chat.webguruji.online/', label: 'ChatBase Live App', url: 'https://chat.webguruji.online/' },
-
-    // Music Subdomain (music.webguruji.online)
-    { domain: 'music.webguruji.online', key: 'music.webguruji.online/*', label: 'ALL Music Pages (Entire music.webguruji.online)', url: 'https://music.webguruji.online/' },
-    { domain: 'music.webguruji.online', key: 'music.webguruji.online/', label: 'HarshGuruJi Music Hub', url: 'https://music.webguruji.online/' },
-
-    // Payment Subdomain (payment.webguruji.online)
-    { domain: 'payment.webguruji.online', key: 'payment.webguruji.online/*', label: 'ALL Payment Pages (Entire payment.webguruji.online)', url: 'https://payment.webguruji.online/' },
-    { domain: 'payment.webguruji.online', key: 'payment.webguruji.online/', label: 'Payment Checkout Portal', url: 'https://payment.webguruji.online/' },
-
-    // Login Subdomain (login.webguruji.online)
-    { domain: 'login.webguruji.online', key: 'login.webguruji.online/*', label: 'ALL Auth Pages (Entire login.webguruji.online)', url: 'https://login.webguruji.online/' },
-    { domain: 'login.webguruji.online', key: 'login.webguruji.online/login.html', label: 'Sign In Page', url: 'https://login.webguruji.online/login.html' },
-    { domain: 'login.webguruji.online', key: 'login.webguruji.online/signup.html', label: 'Sign Up Page', url: 'https://login.webguruji.online/signup.html' },
-
-    // YouTube Subdomain (youtube.webguruji.online)
-    { domain: 'youtube.webguruji.online', key: 'youtube.webguruji.online/*', label: 'ALL YouTube Pages (Entire youtube.webguruji.online)', url: 'https://youtube.webguruji.online/' },
-    { domain: 'youtube.webguruji.online', key: 'youtube.webguruji.online/', label: 'HP Tube / Video Hub', url: 'https://youtube.webguruji.online/' }
+    { domain: 'webguruji.online', key: 'webguruji.online/insights.html', label: 'insights.html', url: 'https://webguruji.online/insights.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/join-contributor.html', label: 'join-contributor.html', url: 'https://webguruji.online/join-contributor.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/learning.html', label: 'learning.html', url: 'https://webguruji.online/learning.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/learning-hub.html', label: 'learning-hub.html', url: 'https://webguruji.online/learning-hub.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/login.html', label: 'login.html', url: 'https://webguruji.online/login.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/owner.html', label: 'owner.html', url: 'https://webguruji.online/owner.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/payment.html', label: 'payment.html', url: 'https://webguruji.online/payment.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/pendant-lamp-rail.html', label: 'pendant-lamp-rail.html', url: 'https://webguruji.online/pendant-lamp-rail.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/privacy-policy.html', label: 'privacy-policy.html', url: 'https://webguruji.online/privacy-policy.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/reset-password.html', label: 'reset-password.html', url: 'https://webguruji.online/reset-password.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/settings.html', label: 'settings.html', url: 'https://webguruji.online/settings.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/showcase.html', label: 'showcase.html', url: 'https://webguruji.online/showcase.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/signup.html', label: 'signup.html', url: 'https://webguruji.online/signup.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/store.html', label: 'store.html', url: 'https://webguruji.online/store.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/store-detail.html', label: 'store-detail.html', url: 'https://webguruji.online/store-detail.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/technology.html', label: 'technology.html', url: 'https://webguruji.online/technology.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/terms-and-conditions.html', label: 'terms-and-conditions.html', url: 'https://webguruji.online/terms-and-conditions.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/tools.html', label: 'tools.html', url: 'https://webguruji.online/tools.html' },
+    { domain: 'webguruji.online', key: 'webguruji.online/verify-contributor.html', label: 'verify-contributor.html', url: 'https://webguruji.online/verify-contributor.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/*', label: 'ALL Pages (Entire store.webguruji.online)', url: 'https://store.webguruji.online/' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/admin.html', label: 'admin.html', url: 'https://store.webguruji.online/admin.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/adminapkupload.html', label: 'adminapkupload.html', url: 'https://store.webguruji.online/adminapkupload.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/app.html', label: 'app.html', url: 'https://store.webguruji.online/app.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/dashboard.html', label: 'dashboard.html', url: 'https://store.webguruji.online/dashboard.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/forgot-password.html', label: 'forgot-password.html', url: 'https://store.webguruji.online/forgot-password.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/', label: 'Homepage (index.html)', url: 'https://store.webguruji.online/' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/login.html', label: 'login.html', url: 'https://store.webguruji.online/login.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/owner.html', label: 'owner.html', url: 'https://store.webguruji.online/owner.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/reset-password.html', label: 'reset-password.html', url: 'https://store.webguruji.online/reset-password.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/settings.html', label: 'settings.html', url: 'https://store.webguruji.online/settings.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/signup.html', label: 'signup.html', url: 'https://store.webguruji.online/signup.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/store.html', label: 'store.html', url: 'https://store.webguruji.online/store.html' },
+    { domain: 'store.webguruji.online', key: 'store.webguruji.online/store-detail.html', label: 'store-detail.html', url: 'https://store.webguruji.online/store-detail.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/*', label: 'ALL Pages (Entire ai.webguruji.online)', url: 'https://ai.webguruji.online/' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/404.html', label: '404.html', url: 'https://ai.webguruji.online/404.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/about.html', label: 'about.html', url: 'https://ai.webguruji.online/about.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/admin.html', label: 'admin.html', url: 'https://ai.webguruji.online/admin.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/contact.html', label: 'contact.html', url: 'https://ai.webguruji.online/contact.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/dashboard.html', label: 'dashboard.html', url: 'https://ai.webguruji.online/dashboard.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/disclaimer.html', label: 'disclaimer.html', url: 'https://ai.webguruji.online/disclaimer.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/', label: 'Homepage (index.html)', url: 'https://ai.webguruji.online/' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/login.html', label: 'login.html', url: 'https://ai.webguruji.online/login.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/privacy.html', label: 'privacy.html', url: 'https://ai.webguruji.online/privacy.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/privacy-policy.html', label: 'privacy-policy.html', url: 'https://ai.webguruji.online/privacy-policy.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/terms.html', label: 'terms.html', url: 'https://ai.webguruji.online/terms.html' },
+    { domain: 'ai.webguruji.online', key: 'ai.webguruji.online/terms-and-conditions.html', label: 'terms-and-conditions.html', url: 'https://ai.webguruji.online/terms-and-conditions.html' },
+    { domain: 'books.webguruji.online', key: 'books.webguruji.online/*', label: 'ALL Pages (Entire books.webguruji.online)', url: 'https://books.webguruji.online/' },
+    { domain: 'books.webguruji.online', key: 'books.webguruji.online/admin.html', label: 'admin.html', url: 'https://books.webguruji.online/admin.html' },
+    { domain: 'books.webguruji.online', key: 'books.webguruji.online/adminbooks.html', label: 'adminbooks.html', url: 'https://books.webguruji.online/adminbooks.html' },
+    { domain: 'books.webguruji.online', key: 'books.webguruji.online/books.html', label: 'books.html', url: 'https://books.webguruji.online/books.html' },
+    { domain: 'books.webguruji.online', key: 'books.webguruji.online/', label: 'Homepage (index.html)', url: 'https://books.webguruji.online/' },
+    { domain: 'books.webguruji.online', key: 'books.webguruji.online/login.html', label: 'login.html', url: 'https://books.webguruji.online/login.html' },
+    { domain: 'books.webguruji.online', key: 'books.webguruji.online/owner.html', label: 'owner.html', url: 'https://books.webguruji.online/owner.html' },
+    { domain: 'login.webguruji.online', key: 'login.webguruji.online/*', label: 'ALL Pages (Entire login.webguruji.online)', url: 'https://login.webguruji.online/' },
+    { domain: 'login.webguruji.online', key: 'login.webguruji.online/forgot-password.html', label: 'forgot-password.html', url: 'https://login.webguruji.online/forgot-password.html' },
+    { domain: 'login.webguruji.online', key: 'login.webguruji.online/', label: 'Homepage (index.html)', url: 'https://login.webguruji.online/' },
+    { domain: 'login.webguruji.online', key: 'login.webguruji.online/login.html', label: 'login.html', url: 'https://login.webguruji.online/login.html' },
+    { domain: 'login.webguruji.online', key: 'login.webguruji.online/reset-password.html', label: 'reset-password.html', url: 'https://login.webguruji.online/reset-password.html' },
+    { domain: 'login.webguruji.online', key: 'login.webguruji.online/signup.html', label: 'signup.html', url: 'https://login.webguruji.online/signup.html' },
+    { domain: 'chat.webguruji.online', key: 'chat.webguruji.online/*', label: 'ALL Pages (Entire chat.webguruji.online)', url: 'https://chat.webguruji.online/' },
+    { domain: 'chat.webguruji.online', key: 'chat.webguruji.online/404.html', label: '404.html', url: 'https://chat.webguruji.online/404.html' },
+    { domain: 'chat.webguruji.online', key: 'chat.webguruji.online/', label: 'Homepage (index.html)', url: 'https://chat.webguruji.online/' },
+    { domain: 'chat.webguruji.online', key: 'chat.webguruji.online/template.html', label: 'template.html', url: 'https://chat.webguruji.online/template.html' },
+    { domain: 'music.webguruji.online', key: 'music.webguruji.online/*', label: 'ALL Pages (Entire music.webguruji.online)', url: 'https://music.webguruji.online/' },
+    { domain: 'music.webguruji.online', key: 'music.webguruji.online/404.html', label: '404.html', url: 'https://music.webguruji.online/404.html' },
+    { domain: 'music.webguruji.online', key: 'music.webguruji.online/', label: 'Homepage (index.html)', url: 'https://music.webguruji.online/' },
+    { domain: 'payment.webguruji.online', key: 'payment.webguruji.online/*', label: 'ALL Pages (Entire payment.webguruji.online)', url: 'https://payment.webguruji.online/' },
+    { domain: 'payment.webguruji.online', key: 'payment.webguruji.online/', label: 'Homepage (index.html)', url: 'https://payment.webguruji.online/' },
+    { domain: 'payment.webguruji.online', key: 'payment.webguruji.online/payment.html', label: 'payment.html', url: 'https://payment.webguruji.online/payment.html' },
+    { domain: 'youtube.webguruji.online', key: 'youtube.webguruji.online/*', label: 'ALL Pages (Entire youtube.webguruji.online)', url: 'https://youtube.webguruji.online/' },
+    { domain: 'youtube.webguruji.online', key: 'youtube.webguruji.online/', label: 'Homepage (index.html)', url: 'https://youtube.webguruji.online/' }
   ];
 
   var maintState = { map: {}, domain: 'ALL' };
@@ -374,6 +421,7 @@
       if (maintState.map[k] && maintState.map[k].shutdown_until > now) activeCount++;
     });
     if (badge) badge.textContent = activeCount + ' Shut Down';
+    if (typeof window.populateMaintenancePageDropdown === 'function') window.populateMaintenancePageDropdown();
 
     var list = ECOSYSTEM_PAGES.filter(function (p) {
       if (maintState.domain !== 'ALL' && p.domain !== maintState.domain) return false;
@@ -412,8 +460,38 @@
     }).join('');
   };
 
+  window.populateMaintenancePageDropdown = function () {
+    var domEl = document.getElementById('maint-select-domain');
+    var pageEl = document.getElementById('maint-select-page');
+    if (!domEl || !pageEl) return;
+    var dom = domEl.value;
+    var now = Date.now();
+    var items = ECOSYSTEM_PAGES.filter(function (p) { return p.domain === dom; });
+    pageEl.innerHTML = items.map(function (p) {
+      var entry = maintState.map[p.key];
+      var isDown = entry && entry.shutdown_until > now;
+      var tag = isDown ? ' [🚧 SHUTDOWN]' : ' [● Live]';
+      return '<option value="' + p.key + '">' + p.label + ' — ' + p.url + tag + '</option>';
+    }).join('');
+  };
+
+  window.shutdownSelectedFromDropdown = async function () {
+    var pageEl = document.getElementById('maint-select-page');
+    if (!pageEl || !pageEl.value) return;
+    var item = ECOSYSTEM_PAGES.find(function (p) { return p.key === pageEl.value; });
+    await window.shutdownPage24h(pageEl.value, item ? item.label : pageEl.value);
+    window.populateMaintenancePageDropdown();
+  };
+
+  window.restoreSelectedFromDropdown = async function () {
+    var pageEl = document.getElementById('maint-select-page');
+    if (!pageEl || !pageEl.value) return;
+    await window.restorePageLive(pageEl.value);
+    window.populateMaintenancePageDropdown();
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
-    // Mirror 30-min countdown to Fernly big clock widget
+    window.populateMaintenancePageDropdown();    // Mirror 30-min countdown to Fernly big clock widget
     var smallClock = document.getElementById('session-countdown');
     var bigClock = document.getElementById('fy-session-big-clock');
     if (smallClock && bigClock && window.MutationObserver) {
