@@ -579,6 +579,11 @@
       var stColor = x.status === 'Verified' ? 'var(--cc-success)' : (x.status === 'Rejected' ? 'var(--cc-danger)' : 'var(--cc-warning)');
       var safeRef = String(x.txRef || '').replace(/'/g, "\\'");
       var shotBtn = x.screenshot ? '<button type="button" onclick="viewDonationShot(\'' + safeRef + '\')" style="background:var(--cc-surface);color:var(--cc-text);">🖼️ Shot</button>' : '';
+      var isFinalized = (x.status === 'Verified' || x.status === 'Rejected');
+      var actionControls = isFinalized
+        ? '<span style="font-size:0.74rem;font-weight:700;color:' + stColor + ';padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">' + (x.status === 'Verified' ? '✓ Approved' : '✕ Rejected') + '</span>'
+        : '<button type="button" onclick="updateAdminDonationStatus(\'' + safeRef + '\',\'Verified\')" style="background:var(--cc-success-soft);color:var(--cc-success);border:1px solid var(--cc-success-border);">✓ Verify</button>' +
+          '<button type="button" onclick="updateAdminDonationStatus(\'' + safeRef + '\',\'Rejected\')" style="background:var(--cc-danger-soft);color:var(--cc-danger);border:1px solid var(--cc-danger-border);">✕ Reject</button>';
       return '<tr>' +
         '<td style="font-family:JetBrains Mono,monospace;font-size:0.78rem;">' + (x.txRef || '—') + '</td>' +
         '<td>' + donor + '</td>' +
@@ -587,8 +592,7 @@
         '<td><strong style="color:' + stColor + ';font-size:0.78rem;">' + x.status + '</strong></td>' +
         '<td style="text-align:right;white-space:nowrap;">' +
           shotBtn +
-          '<button type="button" onclick="updateAdminDonationStatus(\'' + safeRef + '\',\'Verified\')" style="background:var(--cc-success-soft);color:var(--cc-success);border:1px solid var(--cc-success-border);">✓ Verify</button>' +
-          '<button type="button" onclick="updateAdminDonationStatus(\'' + safeRef + '\',\'Rejected\')" style="background:var(--cc-danger-soft);color:var(--cc-danger);border:1px solid var(--cc-danger-border);">✕ Reject</button>' +
+          actionControls +
         '</td>' +
       '</tr>';
     }).join('');
@@ -606,6 +610,15 @@
   };
 
   window.updateAdminDonationStatus = async function (txRef, newStatus) {
+    var existingItem = (donState.list || []).find(function (x) { return x.txRef === txRef; });
+    if (existingItem && (existingItem.status === 'Verified' || existingItem.status === 'Rejected')) {
+      if (window.showMasterToast) {
+        window.showMasterToast('Donation ' + txRef + ' is already finalized (' + existingItem.status + ').', 'warning');
+      } else {
+        alert('Donation ' + txRef + ' is already ' + existingItem.status + ' and cannot be modified again.');
+      }
+      return;
+    }
     if (newStatus === 'Verified') {
       var ok1 = confirm(
         '4-Point Manual Verification Checklist for ' + txRef + ':\n\n' +
