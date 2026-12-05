@@ -1563,3 +1563,281 @@ html[data-theme="light"] #rejectModal textarea {
   background: #F1F5F9 !important;
   color: #0F172A !important;
 }
+
+/* ==========================================================================
+   9. FERNLY DASHBOARD EXACT VISUAL ARCHITECTURE (Prompts/For UI)
+   Floating 26px Rounded Sidebar + Topbar + Canvas, 20px Cards, Pill Buttons
+   ========================================================================== */
+:root {
+  --fy-line: color-mix(in oklab, var(--fy-400) 55%, transparent);
+  --fy-soft: color-mix(in oklab, var(--fy-a) 22%, #172019);
+  --fy-text: var(--fy-400);
+  --fy-mark: var(--fy-400);
+  --fy-amber: #f0b45a;
+  --fy-amber-bg: rgba(240, 180, 90, 0.14);
+  --fy-rose: #f39191;
+  --fy-rose-bg: rgba(243, 145, 145, 0.14);
+  --fy-swirl: color-mix(in srgb, var(--fy-400) 22%, transparent);
+  --fy-deep: color-mix(in srgb, var(--fy-950) 55%, #000);
+}
+
+html[data-theme="light"] {
+  --fy-line: var(--fy-950);
+  --fy-soft: var(--fy-100);
+  --fy-text: var(--fy-800);
+  --fy-mark: var(--fy-700);
+  --fy-amber: #b06d0a;
+  --fy-amber-bg: #fdf3e2;
+  --fy-rose: #c23b3b;
+  --fy-rose-bg: #fdeceb;
+}
+
+/* Fernly Outer Shell Padding & Floating Rounded Panels */
+.cc-shell {
+  padding: 14px !important;
+  gap: 14px !important;
+  max-width: 100rem;
+  margin: 0 auto;
+  background: var(--cc-bg) !important;
+}
+
+.cc-sidebar {
+  border-radius: 26px !important;
+  border: 1px solid var(--cc-border) !important;
+  background: var(--cc-sidebar) !important;
+  height: calc(100vh - 28px) !important;
+  top: 14px !important;
+  width: 256px !important;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+.cc-sidebar.collapsed {
+  width: 78px !important;
+}
+
+/* Fernly Sidebar Nav Items + Left Rail Indicator */
+.cc-nav-item {
+  border-radius: 9999px !important;
+  padding: 9px 14px !important;
+  min-height: 42px !important;
+  color: var(--cc-muted) !important;
+  font-weight: 500 !important;
+}
+
+.cc-nav-item:hover {
+  background: var(--fy-soft) !important;
+  color: var(--cc-text) !important;
+  border-color: transparent !important;
+}
+
+.cc-nav-item.active {
+  background: var(--fy-soft) !important;
+  color: var(--cc-text) !important;
+  font-weight: 600 !important;
+  border-color: transparent !important;
+  box-shadow: inset 4px 0 0 var(--fy-700) !important;
+}
+
+/* Fernly Swirl Card in Sidebar Footer */
+.cc-sidebar-profile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  background: var(--fy-deep) !important;
+  border: 1px solid color-mix(in oklab, var(--fy-400) 28%, transparent) !important;
+  color: #eef6f1 !important;
+  padding: 14px !important;
+}
+
+.cc-sidebar-profile::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 78% 70%, transparent 0 14px, var(--fy-swirl) 15px 16px),
+    radial-gradient(70% 60% at 85% 85%, var(--fy-700), transparent 70%);
+  opacity: 0.65;
+}
+
+.cc-sidebar-profile > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cc-sidebar-profile-name {
+  color: #eef6f1 !important;
+}
+
+.cc-main {
+  gap: 14px !important;
+}
+
+/* Fernly Floating Rounded Topbar */
+.cc-topbar {
+  border-radius: 26px !important;
+  border: 1px solid var(--cc-border) !important;
+  background: var(--cc-sidebar) !important;
+  padding: 12px 18px !important;
+  top: 14px !important;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+.cc-topbar-search input {
+  height: 46px !important;
+  border-radius: 9999px !important;
+  background: var(--cc-card) !important;
+  border: 1px solid var(--cc-border) !important;
+  padding-left: 42px !important;
+}
+
+/* Fernly Main Rounded Canvas */
+.dashboard-wrapper {
+  background: var(--cc-sidebar) !important;
+  border: 1px solid var(--cc-border) !important;
+  border-radius: 26px !important;
+  padding: 24px !important;
+  gap: 24px !important;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+/* Fernly Pill Buttons Everywhere */
+button,
+.cc-btn,
+.cc-btn-primary,
+.cc-btn-outline,
+.btn-action-primary,
+.btn-action-outline,
+.btn-launch-suite,
+.btn-lock,
+.hero-quick-btn,
+.card-action-btn,
+.card-action-btn-secondary,
+.filter-chip,
+.master-tab-btn,
+.btn-modal-refresh,
+.btn-footer-top,
+.floating-btn,
+.top-nav-link,
+.realtime-clock-pill,
+.cc-payment-subnav .nav-btn {
+  border-radius: 9999px !important;
+}
+
+.cc-btn-icon,
+.btn-modal-close {
+  border-radius: 9999px !important;
+}
+
+.cc-btn-primary,
+.btn-action-primary,
+.btn-launch-suite,
+.hero-quick-btn.primary,
+.master-tab-btn.active,
+.filter-chip.active,
+.cc-payment-subnav .nav-btn.active {
+  background: linear-gradient(180deg, var(--fy-700), var(--fy-950)) !important;
+  color: #f2f8f4 !important;
+  border: none !important;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--fy-950) 75%, transparent) !important;
+}
+
+.cc-btn-primary:hover,
+.btn-action-primary:hover,
+.btn-launch-suite:hover,
+.hero-quick-btn.primary:hover {
+  background: linear-gradient(180deg, var(--fy-600), var(--fy-800)) !important;
+}
+
+.cc-btn,
+.cc-btn-outline,
+.btn-action-outline,
+.card-action-btn-secondary,
+.hero-quick-btn:not(.primary),
+.filter-chip:not(.active),
+.master-tab-btn:not(.active),
+.cc-payment-subnav .nav-btn:not(.active) {
+  background: var(--cc-card) !important;
+  color: var(--cc-text) !important;
+  border: none !important;
+  box-shadow: inset 0 0 0 1.5px var(--fy-line) !important;
+}
+
+.cc-btn:hover,
+.cc-btn-outline:hover,
+.btn-action-outline:hover,
+.card-action-btn-secondary:hover,
+.hero-quick-btn:not(.primary):hover,
+.filter-chip:not(.active):hover,
+.master-tab-btn:not(.active):hover,
+.cc-payment-subnav .nav-btn:not(.active):hover {
+  background: var(--fy-soft) !important;
+}
+
+/* Fernly 20px Cards + Hero First Stat Card */
+.stat-tile,
+.module-card,
+.cc-sector-box,
+.ai-control-panel-box,
+.subadmin-panel-box,
+.quick-links-panel,
+.master-modal-dialog,
+.master-table-card,
+.ai-box-table-wrap {
+  border-radius: 20px !important;
+  background: var(--cc-card) !important;
+  border: 1px solid var(--cc-border) !important;
+  box-shadow: var(--cc-shadow-md) !important;
+}
+
+.stat-tile:first-child {
+  background: linear-gradient(135deg, var(--fy-800) 0%, var(--fy-950) 100%) !important;
+  border-color: color-mix(in oklab, var(--fy-400) 28%, transparent) !important;
+  color: #f1f8f3 !important;
+}
+
+.stat-tile:first-child .stat-title,
+.stat-tile:first-child .stat-number,
+.stat-tile:first-child .stat-subtext,
+.stat-tile:first-child .stat-click-cta {
+  color: #f1f8f3 !important;
+  border-color: rgba(241, 248, 243, 0.2) !important;
+}
+
+.stat-number {
+  font-size: 2.15rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.05 !important;
+}
+
+/* Table Row Action Buttons (Chat, AI, Store, Payments, Books) */
+.master-table td button,
+.master-table td a,
+.ai-box-table td button,
+.ai-box-table td a,
+#subadmins-tbody td button,
+#sector-payment-center table td button {
+  border-radius: 9999px !important;
+  padding: 5px 13px !important;
+  min-height: 32px !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  margin: 3px 4px !important;
+}
+
+@media (max-width: 1024px) {
+  .cc-shell {
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  .cc-sidebar {
+    height: 100vh !important;
+    top: 0 !important;
+    border-radius: 0 24px 24px 0 !important;
+  }
+  .cc-topbar,
+  .dashboard-wrapper {
+    border-radius: 20px !important;
+  }
+}
