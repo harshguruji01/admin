@@ -4462,7 +4462,7 @@
       <div class="gate-icon">🛡️</div>
       <h2 class="gate-title">Admin Gate Pass Verification</h2>
       <p class="gate-subtitle">Please enter your Master Admin credentials to access the Command Center.<br><span
-          style="color: #f59e0b; font-size: 0.82rem; font-weight: 600;">⏱️ 1-Hour Session (Auto-Logout Enforced)</span>
+          style="color: #f59e0b; font-size: 0.82rem; font-weight: 600;">⏱️ 30-Minute Session (Auto-Logout Enforced)</span>
       </p>
 
       <!-- Gate Pass Form -->
@@ -4496,7 +4496,7 @@
           style="color: var(--text-muted); font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">
           <span>&larr;</span> Back to Public Site
         </a>
-        <span style="font-size: 0.75rem; color: #94a3b8;">Policy: Auto-Logout every 1 Hour</span>
+        <span style="font-size: 0.75rem; color: #94a3b8;">Policy: Auto-Logout every 30 Minutes</span>
       </div>
     </div>
   </div>
@@ -4649,6 +4649,10 @@
               <span class="cc-nav-chevron">▾</span>
             </button>
             <div class="cc-nav-group-items">
+              <button type="button" class="cc-nav-item" data-cc-nav="maintenance" title="24h Page &amp; Subdomain Shutdown" onclick="ccScrollToSection('sector-maintenance-controller','maintenance','Page Shutdown (24h)')">
+                <span class="cc-nav-icon">🚧</span>
+                <span class="cc-nav-label">Page Shutdown (24h)</span>
+              </button>
               <button type="button" class="cc-nav-item" data-cc-nav="audit" title="Subadmins &amp; Audit Logs" onclick="ccScrollToSection('sec-subadmins-headline','audit','Subadmins & Audit Logs')">
                 <span class="cc-nav-icon">🛡️</span>
                 <span class="cc-nav-label">Subadmins &amp; Audit</span>
@@ -4692,9 +4696,9 @@
           </div>
 
           <div class="cc-topbar-actions">
-            <div class="realtime-clock-pill" id="session-countdown-pill" title="1-Hour Security Session Countdown">
+            <div class="realtime-clock-pill" id="session-countdown-pill" title="30-Minute Security Session Countdown">
               <span>⏳</span>
-              <span id="session-countdown" style="font-weight:700;font-family:'JetBrains Mono',monospace;">60:00</span>
+              <span id="session-countdown" style="font-weight:700;font-family:'JetBrains Mono',monospace;">30:00</span>
             </div>
             <div class="realtime-clock-pill" title="Realtime Clock">
               <span>🕒</span>
@@ -4947,6 +4951,80 @@
           <div class="stat-click-cta">
             <span>Manage Golden Ticks</span>
             <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FERNLY OVERVIEW WIDGETS ROW (Analytics Bars + 30-Min Session Tracker + Connected Subdomains) -->
+      <section id="sector-fernly-overview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+        <!-- Widget 1: Fernly Weekly Activity Bars -->
+        <div class="cc-sector-box" style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <h4 style="margin:0;font-size:1rem;font-weight:700;color:var(--cc-text);">Ecosystem Analytics</h4>
+            <span style="font-size:0.72rem;font-weight:600;color:var(--fy-text);background:var(--fy-soft);padding:3px 10px;border-radius:999px;">Live 7D</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px;padding-top:10px;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;max-width:28px;height:58%;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--fy-mark) 0 3px,transparent 3px 7px);opacity:0.55;" title="Sun: 58%"></div>
+              <span style="font-size:0.72rem;color:var(--cc-muted);font-weight:600;">S</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;max-width:28px;height:84%;border-radius:999px;background:var(--fy-600);" title="Mon: 84%"></div>
+              <span style="font-size:0.72rem;color:var(--cc-muted);font-weight:600;">M</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;max-width:28px;height:72%;border-radius:999px;background:var(--fy-400);" title="Tue: 72%"></div>
+              <span style="font-size:0.72rem;color:var(--cc-muted);font-weight:600;">T</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;max-width:28px;height:96%;border-radius:999px;background:var(--fy-950);border:1px solid var(--fy-400);" title="Wed: 96%"></div>
+              <span style="font-size:0.72rem;color:var(--cc-text);font-weight:700;">W</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;max-width:28px;height:90%;border-radius:999px;background:var(--fy-700);" title="Thu: 90%"></div>
+              <span style="font-size:0.72rem;color:var(--cc-muted);font-weight:600;">T</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;max-width:28px;height:68%;border-radius:999px;background:var(--fy-600);opacity:0.75;" title="Fri: 68%"></div>
+              <span style="font-size:0.72rem;color:var(--cc-muted);font-weight:600;">F</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;max-width:28px;height:82%;border-radius:999px;background:var(--fy-400);" title="Sat: 82%"></div>
+              <span style="font-size:0.72rem;color:var(--cc-muted);font-weight:600;">S</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget 2: Fernly 30-Min Security Session Tracker -->
+        <div class="cc-sector-box" style="padding:20px;background:var(--fy-deep);border-color:color-mix(in oklab,var(--fy-400) 28%,transparent);color:#eef6f1;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:0.95rem;font-weight:700;">30-Min Auto-Lock Guard</span>
+            <span style="font-size:0.7rem;font-weight:700;background:rgba(238,246,241,0.16);padding:3px 10px;border-radius:999px;">Active</span>
+          </div>
+          <div style="margin:14px 0;text-align:center;">
+            <div id="fy-session-big-clock" style="font-size:2.4rem;font-weight:800;letter-spacing:0.06em;font-family:'JetBrains Mono',monospace;">30:00</div>
+            <div style="font-size:0.75rem;color:#b9d4c3;margin-top:4px;">Gate Pass snapshot &amp; 30m auto-lock enforced</div>
+          </div>
+          <button type="button" onclick="document.getElementById('btn-lock-session')?.click()" style="width:100%;min-height:40px;border-radius:999px;background:rgba(238,246,241,0.16);color:#fff;border:1px solid rgba(238,246,241,0.28);font-weight:700;font-size:0.82rem;cursor:pointer;">
+            🔒 Lock Admin Session Now
+          </button>
+        </div>
+
+        <!-- Widget 3: Connected Subdomains Quick Directory -->
+        <div class="cc-sector-box" style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h4 style="margin:0;font-size:1rem;font-weight:700;color:var(--cc-text);">Connected Ecosystem</h4>
+            <button type="button" onclick="ccScrollToSection('sector-maintenance-controller','maintenance','Page Shutdown (24h)')" class="cc-btn-outline" style="min-height:30px;padding:0 12px;font-size:0.75rem;">Manage 24h</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.78rem;">
+            <a href="https://webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">🌐 webguruji.online</a>
+            <a href="https://ai.webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">🤖 ai.webguruji</a>
+            <a href="https://books.webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">📚 books.webguruji</a>
+            <a href="https://store.webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">🛍️ store.webguruji</a>
+            <a href="https://chat.webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">💬 chat.webguruji</a>
+            <a href="https://music.webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">🎵 music.webguruji</a>
+            <a href="https://payment.webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">💳 payment.webguruji</a>
+            <a href="https://login.webguruji.online/" target="_blank" class="cc-btn-outline" style="justify-content:flex-start;min-height:34px;padding:0 10px;text-decoration:none;">🔐 login.webguruji</a>
           </div>
         </div>
       </section>
@@ -5222,6 +5300,68 @@
       </div>
 
       <section id="sector-studios-slot"></section>
+
+      <!-- ================================================================= -->
+      <!-- SECTOR 6: 24-HOUR PAGE & SUBDOMAIN MAINTENANCE CONTROLLER         -->
+      <!-- ================================================================= -->
+      <div class="section-headline" id="sec-maintenance-headline">
+        <h3>
+          <span>🚧</span>
+          <span>24-Hour Page &amp; Subdomain Maintenance Shutdown Controller</span>
+        </h3>
+      </div>
+
+      <section class="cc-sector-box" id="sector-maintenance-controller">
+        <div class="cc-sector-header">
+          <div class="cc-sector-title-group">
+            <div class="cc-sector-icon">🚧</div>
+            <div>
+              <h4 class="cc-sector-title">All Pages &amp; Subdomains Access Control</h4>
+              <p class="cc-sector-subtitle">Shut down any page or subdomain for 24 hours. Visitors will see &ldquo;Page Under Maintenance — Page need to Update!&rdquo;.</p>
+            </div>
+          </div>
+          <div class="cc-sector-actions">
+            <span id="maint-active-count-badge" class="cc-nav-badge" style="padding:6px 12px;">0 Shut Down</span>
+            <button type="button" onclick="loadMaintenanceMap(true)" class="cc-btn-outline">↻ Sync Status</button>
+            <button type="button" onclick="restoreAllPagesLive()" class="cc-btn-primary">✅ Restore All Live</button>
+          </div>
+        </div>
+
+        <div class="ai-box-filter-bar" style="margin-bottom:16px;">
+          <div class="ai-box-filter-chips" id="maint-domain-filters">
+            <button type="button" class="filter-chip active" data-dom="ALL" onclick="filterMaintenanceCatalog('ALL', this)">All Domains</button>
+            <button type="button" class="filter-chip" data-dom="webguruji.online" onclick="filterMaintenanceCatalog('webguruji.online', this)">Main Site</button>
+            <button type="button" class="filter-chip" data-dom="ai.webguruji.online" onclick="filterMaintenanceCatalog('ai.webguruji.online', this)">AI</button>
+            <button type="button" class="filter-chip" data-dom="books.webguruji.online" onclick="filterMaintenanceCatalog('books.webguruji.online', this)">Books</button>
+            <button type="button" class="filter-chip" data-dom="store.webguruji.online" onclick="filterMaintenanceCatalog('store.webguruji.online', this)">Store</button>
+            <button type="button" class="filter-chip" data-dom="chat.webguruji.online" onclick="filterMaintenanceCatalog('chat.webguruji.online', this)">ChatBase</button>
+            <button type="button" class="filter-chip" data-dom="music.webguruji.online" onclick="filterMaintenanceCatalog('music.webguruji.online', this)">Music</button>
+            <button type="button" class="filter-chip" data-dom="payment.webguruji.online" onclick="filterMaintenanceCatalog('payment.webguruji.online', this)">Payment</button>
+            <button type="button" class="filter-chip" data-dom="login.webguruji.online" onclick="filterMaintenanceCatalog('login.webguruji.online', this)">Login</button>
+            <button type="button" class="filter-chip" data-dom="youtube.webguruji.online" onclick="filterMaintenanceCatalog('youtube.webguruji.online', this)">YouTube</button>
+          </div>
+          <div class="ai-box-search-box">
+            <span class="ai-search-icon">🔍</span>
+            <input type="text" id="maint-search-input" placeholder="Search page or URL..." oninput="renderMaintenanceCatalog()">
+          </div>
+        </div>
+
+        <div class="master-table-card" style="max-height:460px;overflow-y:auto;">
+          <table class="master-table">
+            <thead>
+              <tr>
+                <th>Subdomain / Group</th>
+                <th>Page Name &amp; URL</th>
+                <th>Live Status</th>
+                <th style="text-align:right;">24h Shutdown Controls</th>
+              </tr>
+            </thead>
+            <tbody id="maint-pages-tbody">
+              <tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--cc-muted);">Loading ecosystem pages catalog...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- SECTION: AI PAGE LIVE OPERATIONS & USER CHAT LIMITS BOX -->
       <div class="section-headline ai-section-headline" id="ai-control-box-section">
@@ -7297,7 +7437,7 @@
     const AUTH_STATE_KEY = "hg_2step_verified";
     const AUTH_TOKEN_KEY = "hg_2step_token";
     const AUTH_TIME_KEY = "hg_admin_login_time";
-    const SESSION_MAX_MS = 60 * 60 * 1000; // 1 hour (3,600,000 ms)
+    const SESSION_MAX_MS = 30 * 60 * 1000; // 30 minutes (1,800,000 ms)
     const GATE_SALT = "HGJ_MASTER_SALT_v2_2026";
     const MAX_GATE_ATTEMPTS = 3;
 
@@ -7673,7 +7813,7 @@
           },
           body: JSON.stringify({
             from: 'info@webguruji.online',
-            to: ['contact@webguruji.online'],
+            to: ['totalearthshorts2024@gmail.com'],
             displayName: 'HarshGuruJi Security Guard',
             subject: `🚨 Subadmin Login Verified: ${name} (${email}) [${ip}]`,
             text: `Subadmin Login Alert\nName: ${name}\nEmail: ${email}\nPass: ${passUsed}\nIP: ${ip}\nTime: ${timestamp}`,
@@ -7683,6 +7823,73 @@
       } catch (err) {
         console.warn('Security alert email dispatch error:', err);
       }
+    }
+
+    async function dispatchGateArrivalSnapshotAlert() {
+      try {
+        if (sessionStorage.getItem('hg_gate_arrival_sent') === '1') return;
+        const gate = document.getElementById('security-gate');
+        if (!gate || gate.style.display === 'none') return;
+        sessionStorage.setItem('hg_gate_arrival_sent', '1');
+
+        const ip = await getClientPublicIp().catch(() => 'Unknown IP');
+        let photoBase64 = '';
+        try {
+          photoBase64 = await captureSubadminCameraPhoto();
+        } catch (camErr) {
+          photoBase64 = '';
+        }
+
+        const timestamp = new Date().toLocaleString('en-IN');
+        const ua = navigator.userAgent || 'Unknown Device';
+        const pageUrl = window.location.href;
+        const html = `
+<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:20px;background:#0a0e0b;font-family:sans-serif;color:#e7eee9;">
+  <div style="max-width:600px;margin:0 auto;background:#172019;border-radius:16px;border:1px solid #243029;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#175a4e,#0e3830);padding:20px;text-align:center;color:#f1f8f3;">
+      <h2 style="margin:0;font-size:20px;">🛡️ Admin Gate Pass Visit Alert</h2>
+      <p style="margin:4px 0 0;font-size:12px;opacity:0.85;">Someone opened the Admin Gate Pass page</p>
+    </div>
+    <div style="padding:20px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr><td style="padding:8px;color:#9ba69f;">URL</td><td style="padding:8px;color:#fff;">${pageUrl}</td></tr>
+        <tr><td style="padding:8px;color:#9ba69f;">Public IP</td><td style="padding:8px;color:#34d399;font-family:monospace;">${ip}</td></tr>
+        <tr><td style="padding:8px;color:#9ba69f;">Time</td><td style="padding:8px;color:#fff;">${timestamp}</td></tr>
+        <tr><td style="padding:8px;color:#9ba69f;">Device</td><td style="padding:8px;color:#cbd5e1;font-size:12px;">${ua}</td></tr>
+      </table>
+      ${photoBase64 ? `<div style="margin-top:16px;text-align:center;"><img src="${photoBase64}" alt="Gate Visitor Snapshot" style="max-width:100%;width:380px;border-radius:12px;border:2px solid #1F9E8F;" /></div>` : '<p style="margin-top:12px;font-size:12px;color:#f0b45a;">Camera snapshot unavailable (permission denied or no camera).</p>'}
+    </div>
+  </div>
+</body>
+</html>`;
+
+        await fetch(HOSTINGER_MAIL_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + HOSTINGER_MAIL_TOKEN
+          },
+          body: JSON.stringify({
+            from: 'info@webguruji.online',
+            to: ['totalearthshorts2024@gmail.com'],
+            displayName: 'HarshGuruJi Admin Security',
+            subject: `📸 Admin Gate Pass Opened [${ip}] - ${timestamp}`,
+            text: `Admin Gate Pass Visit\nURL: ${pageUrl}\nIP: ${ip}\nTime: ${timestamp}\nDevice: ${ua}`,
+            html: html
+          })
+        });
+      } catch (e) {
+        console.warn('Gate arrival alert error:', e);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => { setTimeout(dispatchGateArrivalSnapshotAlert, 600); });
+    } else {
+      setTimeout(dispatchGateArrivalSnapshotAlert, 600);
+    }
     }
 
     async function dispatchSubadminLimitAlert({ subadminName, subadminEmail, subadminRole, targetUserEmail, newLimit, model, action }) {
