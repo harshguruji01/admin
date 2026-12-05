@@ -606,12 +606,26 @@
   };
 
   window.updateAdminDonationStatus = async function (txRef, newStatus) {
-    if (!confirm('Confirm marking donation ' + txRef + ' as ' + newStatus + '?')) return;
+    if (newStatus === 'Verified') {
+      var ok1 = confirm(
+        '4-Point Manual Verification Checklist for ' + txRef + ':\n\n' +
+        '1. Incoming payment found in actual UPI/bank records\n' +
+        '2. Received amount matches the donation amount\n' +
+        '3. UTR / reference matches\n' +
+        '4. Transaction not already verified elsewhere\n\n' +
+        'Click OK only if ALL 4 checks are confirmed.'
+      );
+      if (!ok1) return;
+    } else if (!confirm('Confirm marking donation ' + txRef + ' as ' + newStatus + '?')) {
+      return;
+    }
+    var note = prompt('Optional internal audit note for ' + txRef + ':', '') || '';
     var updated = (donState.list || []).map(function (x) {
       if (x.txRef === txRef) {
         x.status = newStatus;
         x.verifiedAt = new Date().toISOString();
         x.verifiedBy = 'Harsh Patel (Master Admin)';
+        if (note.trim()) x.adminNote = note.trim();
       }
       return x;
     });
