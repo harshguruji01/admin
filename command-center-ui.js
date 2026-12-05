@@ -502,3 +502,155 @@
     setTimeout(function () { window.loadMaintenanceMap(false); }, 800);
   });
 })();
+
+/* ==========================================================================
+   ADMIN DONATIONS VERIFICATION & SETTINGS CONTROLLER (donate.webguruji.online)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var DON_LEDGER_EMAIL = 'admin_donate_ledger@webguruji.online';
+  var DON_SETTINGS_EMAIL = 'admin_donate_settings@webguruji.online';
+  var donState = { list: [], filter: 'ALL' };
+
+  window.loadAdminDonations = async function (toastFlag) {
+    try {
+      if (!window.supabaseClient) return;
+      var res = await window.supabaseClient.from('user_ai_limits').select('plan_name').eq('email', DON_LEDGER_EMAIL).maybeSingle();
+      if (res && res.data && res.data.plan_name) {
+        donState.list = JSON.parse(res.data.plan_name) || [];
+      }
+      var resSet = await window.supabaseClient.from('user_ai_limits').select('plan_name').eq('email', DON_SETTINGS_EMAIL).maybeSingle();
+      if (resSet && resSet.data && resSet.data.plan_name) {
+        var cfg = JSON.parse(resSet.data.plan_name) || {};
+        if (cfg.payeeName && document.getElementById('adm-don-cfg-payee')) document.getElementById('adm-don-cfg-payee').value = cfg.payeeName;
+        if (cfg.upiId && document.getElementById('adm-don-cfg-upi')) document.getElementById('adm-don-cfg-upi').value = cfg.upiId;
+        if (cfg.heading && document.getElementById('adm-don-cfg-heading')) document.getElementById('adm-don-cfg-heading').value = cfg.heading;
+      }
+      if (toastFlag && window.showMasterToast) window.showMasterToast('Donations ledger synced!', 'info');
+    } catch (e) {}
+    window.renderAdminDonations();
+  };
+
+  window.filterAdminDonations = function (f, btn) {
+    donState.filter = f || 'ALL';
+    document.querySelectorAll('#adm-don-filters .filter-chip').forEach(function (el) {
+      el.classList.toggle('active', el === btn);
+    });
+    window.renderAdminDonations();
+  };
+
+  window.renderAdminDonations = function () {
+    var tbody = document.getElementById('adm-don-tbody');
+    if (!tbody) return;
+    var list = donState.list || [];
+
+    var verified = list.filter(function (x) { return x.status === 'Verified'; });
+    var pending = list.filter(function (x) { return x.status === 'Pending Verification'; });
+    var rejected = list.filter(function (x) { return x.status === 'Rejected'; });
+    var verifiedSum = verified.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+
+    var eAmt = document.getElementById('adm-don-verified-amt');
+    var ePen = document.getElementById('adm-don-pending-cnt');
+    var eVer = document.getElementById('adm-don-verified-cnt');
+    var eRej = document.getElementById('adm-don-rejected-cnt');
+    if (eAmt) eAmt.textContent = '₹' + verifiedSum.toLocaleString('en-IN');
+    if (ePen) ePen.textContent = String(pending.length);
+    if (eVer) eVer.textContent = String(verified.length);
+    if (eRej) eRej.textContent = String(rejected.length);
+
+    var q = (document.getElementById('adm-don-search')?.value || '').trim().toLowerCase();
+    var filtered = list.filter(function (x) {
+      if (donState.filter !== 'ALL' && x.status !== donState.filter) return false;
+      if (q) {
+        var hay = ((x.txRef || '') + ' ' + (x.utr || '') + ' ' + (x.donorName || '') + ' ' + (x.donorEmail || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--cc-muted);">No donation records found.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(function (x) {
+      var donor = x.anonymous ? 'Anonymous Supporter' : (x.donorName || x.donorEmail || 'Guest Supporter');
+      var stColor = x.status === 'Verified' ? 'var(--cc-success)' : (x.status === 'Rejected' ? 'var(--cc-danger)' : 'var(--cc-warning)');
+      var safeRef = String(x.txRef || '').replace(/'/g, "\\'");
+      var shotBtn = x.screenshot ? '<button type="button" onclick="viewDonationShot(\'' + safeRef + '\')" style="background:var(--cc-surface);color:var(--cc-text);">🖼️ Shot</button>' : '';
+      return '<tr>' +
+        '<td style="font-family:JetBrains Mono,monospace;font-size:0.78rem;">' + (x.txRef || '—') + '</td>' +
+        '<td>' + donor + '</td>' +
+        '<td><strong>₹' + Number(x.amount || 0).toLocaleString('en-IN') + '</strong></td>' +
+        '<td style="font-family:JetBrains Mono,monospace;font-size:0.78rem;">' + (x.utr || '—') + '</td>' +
+        '<td><strong style="color:' + stColor + ';font-size:0.78rem;">' + x.status + '</strong></td>' +
+        '<td style="text-align:right;white-space:nowrap;">' +
+          shotBtn +
+          '<button type="button" onclick="updateAdminDonationStatus(\'' + safeRef + '\',\'Verified\')" style="background:var(--cc-success-soft);color:var(--cc-success);border:1px solid var(--cc-success-border);">✓ Verify</button>' +
+          '<button type="button" onclick="updateAdminDonationStatus(\'' + safeRef + '\',\'Rejected\')" style="background:var(--cc-danger-soft);color:var(--cc-danger);border:1px solid var(--cc-danger-border);">✕ Reject</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+  };
+
+  window.viewDonationShot = function (txRef) {
+    var item = (donState.list || []).find(function (x) { return x.txRef === txRef; });
+    if (!item || !item.screenshot) return;
+    var modal = document.getElementById('modal-audit-photo-preview');
+    var img = document.getElementById('audit-photo-modal-img');
+    var meta = document.getElementById('audit-photo-modal-meta');
+    if (img) img.src = item.screenshot;
+    if (meta) meta.textContent = 'Donation Screenshot • ' + txRef + ' • ₹' + item.amount;
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.updateAdminDonationStatus = async function (txRef, newStatus) {
+    if (!confirm('Confirm marking donation ' + txRef + ' as ' + newStatus + '?')) return;
+    var updated = (donState.list || []).map(function (x) {
+      if (x.txRef === txRef) {
+        x.status = newStatus;
+        x.verifiedAt = new Date().toISOString();
+        x.verifiedBy = 'Harsh Patel (Master Admin)';
+      }
+      return x;
+    });
+    donState.list = updated;
+    if (window.supabaseClient) {
+      await window.supabaseClient.from('user_ai_limits').upsert({
+        email: DON_LEDGER_EMAIL,
+        plan_name: JSON.stringify(updated),
+        max_requests: updated.length,
+        context_limit: 9999,
+        is_active: true,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'email' });
+    }
+    if (window.showMasterToast) window.showMasterToast('Donation ' + txRef + ' marked ' + newStatus + '!', 'success');
+    window.renderAdminDonations();
+  };
+
+  window.saveAdminDonateSettings = async function () {
+    var cfg = {
+      payeeName: (document.getElementById('adm-don-cfg-payee')?.value || 'HarshGuruJi').trim(),
+      upiId: (document.getElementById('adm-don-cfg-upi')?.value || '7525912141@fam').trim(),
+      heading: (document.getElementById('adm-don-cfg-heading')?.value || 'Choose Your Donation Amount').trim(),
+      updatedAt: new Date().toISOString()
+    };
+    if (window.supabaseClient) {
+      await window.supabaseClient.from('user_ai_limits').upsert({
+        email: DON_SETTINGS_EMAIL,
+        plan_name: JSON.stringify(cfg),
+        max_requests: 9999,
+        context_limit: 9999,
+        is_active: true,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'email' });
+    }
+    if (window.showMasterToast) window.showMasterToast('Donation UPI & Page settings saved!', 'success');
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () { window.loadAdminDonations(false); }, 1100);
+  });
+})();
