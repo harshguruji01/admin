@@ -4441,6 +4441,12 @@
   </style>
 
   <link rel="stylesheet" href="loading-lines.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { corePlugins: { preflight: false } };
+  </script>
+  <link rel="stylesheet" href="command-center.css">
+  <script src="command-center-ui.js" defer></script>
 </head>
 
 <body>
@@ -4496,91 +4502,232 @@
   </div>
 
   <div id="admin-dashboard">
+    <div class="cc-shell">
+      <div id="cc-sidebar-backdrop" class="cc-sidebar-backdrop" onclick="ccToggleSidebarMobile(false)"></div>
 
-    <!-- Top Navbar -->
-    <header class="top-navbar">
-      <div class="top-navbar-main">
-        <div class="brand-section">
-          <img src="logo.png" alt="HarshGuruJi Logo">
-          <div class="brand-info">
-            <h1>
-              <span>HarshGuruJi Command Center</span>
-              <span class="master-badge">Master</span>
-            </h1>
-            <div class="brand-meta-sub">
-              <span class="status-indicator-mini"><span class="status-dot"></span> Online</span>
-              <span id="admin-session-display">Authenticated: harshguruji01@gmail.com</span>
+      <!-- Collapsible Command Center Sidebar -->
+      <aside id="cc-sidebar" class="cc-sidebar" aria-label="Admin Command Center Navigation">
+        <div class="cc-sidebar-brand">
+          <a href="admin.html" class="cc-brand-link">
+            <img src="logo.png" alt="HarshGuruJi" class="cc-brand-logo">
+            <div class="cc-brand-text">
+              <span class="cc-brand-title">HarshGuruJi</span>
+              <span class="cc-brand-sub">Command Center</span>
+            </div>
+          </a>
+          <button type="button" class="cc-btn-icon cc-desktop-collapse-btn" onclick="ccToggleSidebarDesktop()" title="Collapse / Expand Sidebar">⇄</button>
+          <button type="button" class="cc-btn-icon cc-mobile-menu-btn" onclick="ccToggleSidebarMobile(false)" title="Close Menu">✕</button>
+        </div>
+
+        <nav class="cc-sidebar-nav">
+          <div class="cc-nav-group">
+            <button type="button" class="cc-nav-group-header" onclick="ccToggleNavGroup(this)">
+              <span class="cc-nav-group-label">Overview</span>
+              <span class="cc-nav-chevron">▾</span>
+            </button>
+            <div class="cc-nav-group-items">
+              <button type="button" class="cc-nav-item active" data-cc-nav="dashboard" title="Dashboard Overview" onclick="ccScrollToSection('cc-welcome-region','dashboard','Dashboard Overview')">
+                <span class="cc-nav-icon">📊</span>
+                <span class="cc-nav-label">Dashboard</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="health" title="Ecosystem Health" onclick="ccSetActiveNav('health','Ecosystem Health'); switchMasterTab('site'); openMasterModal('site');">
+                <span class="cc-nav-icon">🩺</span>
+                <span class="cc-nav-label">Ecosystem Health</span>
+                <span class="cc-nav-badge" style="color:var(--cc-success);">Live</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cc-nav-group">
+            <button type="button" class="cc-nav-group-header" onclick="ccToggleNavGroup(this)">
+              <span class="cc-nav-group-label">Payments &amp; Revenue</span>
+              <span class="cc-nav-chevron">▾</span>
+            </button>
+            <div class="cc-nav-group-items">
+              <button type="button" class="cc-nav-item" data-cc-nav="payments" title="Payment Control Center (13 Views)" onclick="ccOpenPaymentView('overview','payments','Payment Control Center')">
+                <span class="cc-nav-icon">💳</span>
+                <span class="cc-nav-label">Payment Center</span>
+                <span class="cc-nav-badge" style="color:var(--cc-info);">13 Views</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="payments-pending" title="Pending Payment Verification" onclick="ccOpenPaymentView('pending','payments-pending','Pending Verification')">
+                <span class="cc-nav-icon">⏳</span>
+                <span class="cc-nav-label">Pending Payments</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="payments-tx" title="All Transactions" onclick="ccOpenPaymentView('transactions','payments-tx','All Transactions')">
+                <span class="cc-nav-icon">📑</span>
+                <span class="cc-nav-label">Transactions</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="payments-entitlements" title="AI Model Entitlements" onclick="ccOpenPaymentView('entitlements','payments-entitlements','AI Model Entitlements')">
+                <span class="cc-nav-icon">🔐</span>
+                <span class="cc-nav-label">AI Entitlements</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="payments-analytics" title="Revenue Analytics" onclick="ccOpenPaymentView('analytics','payments-analytics','Revenue Analytics')">
+                <span class="cc-nav-icon">📈</span>
+                <span class="cc-nav-label">Revenue Analytics</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="premium-req" title="Premium Request Verification" onclick="ccSetActiveNav('premium-req','Premium Requests'); switchMasterTab('premium-requests'); openMasterModal('premium-requests');">
+                <span class="cc-nav-icon">👑</span>
+                <span class="cc-nav-label">Premium Requests</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cc-nav-group">
+            <button type="button" class="cc-nav-group-header" onclick="ccToggleNavGroup(this)">
+              <span class="cc-nav-group-label">AI Management</span>
+              <span class="cc-nav-chevron">▾</span>
+            </button>
+            <div class="cc-nav-group-items">
+              <button type="button" class="cc-nav-item" data-cc-nav="guruai" title="GuruAI Studio" onclick="ccSetActiveNav('guruai','GuruAI Studio'); switchMasterTab('guruai'); openMasterModal('guruai');">
+                <span class="cc-nav-icon">🤖</span>
+                <span class="cc-nav-label">GuruAI Studio</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="ai-live" title="AI Usage &amp; Live Limits" onclick="ccScrollToSection('ai-control-box-section','ai-live','AI Usage & Limits')">
+                <span class="cc-nav-icon">⚡</span>
+                <span class="cc-nav-label">AI Usage &amp; Limits</span>
+              </button>
+              <a href="https://ai.webguruji.online/admin.html?gate=master_admin" target="_blank" class="cc-nav-item" title="GuruAI External Admin">
+                <span class="cc-nav-icon">🧠</span>
+                <span class="cc-nav-label">GuruAI Admin ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="cc-nav-group">
+            <button type="button" class="cc-nav-group-header" onclick="ccToggleNavGroup(this)">
+              <span class="cc-nav-group-label">Content Management</span>
+              <span class="cc-nav-chevron">▾</span>
+            </button>
+            <div class="cc-nav-group-items">
+              <button type="button" class="cc-nav-item" data-cc-nav="store" title="Store Studio" onclick="ccSetActiveNav('store','Store Studio'); switchMasterTab('store'); openMasterModal('store');">
+                <span class="cc-nav-icon">🎮</span>
+                <span class="cc-nav-label">Store Studio</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="publish-apk" title="Publish New APK" onclick="openAppPublishModal()">
+                <span class="cc-nav-icon">➕</span>
+                <span class="cc-nav-label">Publish APK</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="books" title="NCERT Books Studio" onclick="ccSetActiveNav('books','NCERT Books Studio'); switchMasterTab('books'); openMasterModal('books');">
+                <span class="cc-nav-icon">📚</span>
+                <span class="cc-nav-label">NCERT Books Studio</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="site" title="Site &amp; Announcements Studio" onclick="ccSetActiveNav('site','Site Studio'); switchMasterTab('site'); openMasterModal('site');">
+                <span class="cc-nav-icon">🌐</span>
+                <span class="cc-nav-label">Site Studio</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cc-nav-group">
+            <button type="button" class="cc-nav-group-header" onclick="ccToggleNavGroup(this)">
+              <span class="cc-nav-group-label">Community &amp; Support</span>
+              <span class="cc-nav-chevron">▾</span>
+            </button>
+            <div class="cc-nav-group-items">
+              <button type="button" class="cc-nav-item" data-cc-nav="chatbase" title="ChatBase Studio" onclick="ccSetActiveNav('chatbase','ChatBase Studio'); switchMasterTab('chatbase'); openMasterModal('chatbase');">
+                <span class="cc-nav-icon">💬</span>
+                <span class="cc-nav-label">ChatBase Studio</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="contributors" title="Contributors" onclick="ccSetActiveNav('contributors','Contributors'); switchMasterTab('contributors'); openMasterModal('contributors');">
+                <span class="cc-nav-icon">👥</span>
+                <span class="cc-nav-label">Contributors</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="goldentick" title="Golden Tick Verification" onclick="ccSetActiveNav('goldentick','Golden Tick Hub'); switchMasterTab('goldentick'); openMasterModal('goldentick');">
+                <span class="cc-nav-icon">⭐</span>
+                <span class="cc-nav-label">Golden Tick Hub</span>
+              </button>
+              <button type="button" class="cc-nav-item" data-cc-nav="messages" title="User Inquiries" onclick="ccSetActiveNav('messages','User Inquiries'); switchMasterTab('messages'); openMasterModal('messages');">
+                <span class="cc-nav-icon">📬</span>
+                <span class="cc-nav-label">User Inquiries</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cc-nav-group">
+            <button type="button" class="cc-nav-group-header" onclick="ccToggleNavGroup(this)">
+              <span class="cc-nav-group-label">System</span>
+              <span class="cc-nav-chevron">▾</span>
+            </button>
+            <div class="cc-nav-group-items">
+              <button type="button" class="cc-nav-item" data-cc-nav="audit" title="Subadmins &amp; Audit Logs" onclick="ccScrollToSection('sec-subadmins-headline','audit','Subadmins & Audit Logs')">
+                <span class="cc-nav-icon">🛡️</span>
+                <span class="cc-nav-label">Subadmins &amp; Audit</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="cc-sidebar-footer">
+          <div class="cc-sidebar-profile">
+            <div class="cc-avatar-badge">HP</div>
+            <div class="cc-sidebar-profile-meta">
+              <div id="cc-sidebar-email" class="cc-sidebar-profile-name">harshguruji01@gmail.com</div>
+              <div class="cc-sidebar-profile-role">● Master Admin</div>
             </div>
           </div>
         </div>
+      </aside>
 
-        <div class="top-controls">
-          <div class="realtime-clock-pill" id="session-countdown-pill"
-            style="border: 1px solid rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.12); color: #fca5a5; display: inline-flex; align-items: center; gap: 6px; padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.82rem;">
-            <span>⏳</span>
-            <span>Auto-Logout:</span>
-            <span id="session-countdown"
-              style="font-weight: 700; color: #fff; font-family: 'JetBrains Mono', monospace;">60:00</span>
+      <!-- Main Column -->
+      <div class="cc-main">
+        <!-- Sticky Top Navigation Bar -->
+        <header class="cc-topbar">
+          <div class="cc-topbar-left">
+            <button type="button" class="cc-btn-icon cc-mobile-menu-btn" onclick="ccToggleSidebarMobile(true)" title="Open Navigation Menu" aria-label="Open Navigation">☰</button>
+            <div class="cc-breadcrumb-wrap">
+              <div class="cc-breadcrumb">
+                <span>HarshGuruJi</span>
+                <span>/</span>
+                <span id="cc-current-breadcrumb">Dashboard Overview</span>
+              </div>
+              <h1 id="cc-current-page-title" class="cc-topbar-title">Dashboard Overview</h1>
+            </div>
+            <span id="admin-session-display" style="display:none;">Authenticated: harshguruji01@gmail.com</span>
           </div>
-          <div class="realtime-clock-pill">
-            <span>🕒</span>
-            <span id="live-clock">--:--:--</span>
+
+          <div class="cc-topbar-search">
+            <span class="cc-topbar-search-icon">🔍</span>
+            <input type="text" id="cc-global-search-input" placeholder="Quick jump to studio, payments, AI... (Ctrl+K)" autocomplete="off">
+            <div id="cc-global-search-results" class="cc-search-results"></div>
           </div>
-          <button type="button" class="btn-launch-suite" id="btn-top-open-suite"
-            title="Launch Live Database Command Suite">
-            <span>⚡</span>
-            <span>Data Suite</span>
-          </button>
-          <a href="index.html" target="_blank" class="shortcut-item top-nav-link"
-            style="padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: 8px;">
-            <span>Live Site &nearr;</span>
-          </a>
-          <button class="btn-lock" id="btn-lock-session" title="End Session & Lock">
-            <span>🔒</span>
-            <span>Lock &amp; Exit</span>
-          </button>
-        </div>
-      </div>
 
-      <!-- Cross-Admin Hub Navigation Pills (Row 2: Full-Width Fluid Scroller) -->
-      <nav class="cross-admin-pills" aria-label="Admin Sections">
-        <button type="button" class="pill-link active" onclick="switchMasterTab('store'); openMasterModal('store');">🎮
-          Store Studio</button>
-        <button type="button" class="pill-link" onclick="switchMasterTab('guruai'); openMasterModal('guruai');">🤖
-          GuruAI Studio</button>
-        <a href="admin-payments.html" class="pill-link" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);color:#7dd3fc;">💳
-          Payment Control Center</a>
-        <button type="button" class="pill-link" onclick="switchMasterTab('books'); openMasterModal('books');">📚 Books
-          Studio</button>
-        <button type="button" class="pill-link" onclick="switchMasterTab('chatbase'); openMasterModal('chatbase');">💬
-          ChatBase Studio</button>
-        <button type="button" class="pill-link" onclick="switchMasterTab('site'); openMasterModal('site');">🌐 Site
-          Studio</button>
-        <button type="button" class="pill-link" onclick="switchMasterTab('messages'); openMasterModal('messages');">📬
-          User Inquiries</button>
-        <button type="button" class="pill-link"
-          onclick="switchMasterTab('contributors'); openMasterModal('contributors');">👥 Contributors</button>
-        <button type="button" class="pill-link"
-          onclick="switchMasterTab('goldentick'); openMasterModal('goldentick');">⭐ Golden Ticks</button>
-        <a href="https://ai.webguruji.online/admin.html?gate=master_admin" class="pill-link" target="_blank">🤖 GuruAI
-          Admin ↗</a>
-        <a href="books.html" class="pill-link" target="_blank">📖 Live Books ↗</a>
-        <a href="store.html" class="pill-link" target="_blank">🛍️ Live Store ↗</a>
-        <a href="chat-app.html" class="pill-link" target="_blank">💬 Live Chat ↗</a>
-        <a href="index.html" class="pill-link" target="_blank">🌐 Live Site ↗</a>
-      </nav>
-    </header>
-
-    <main class="dashboard-wrapper">
-
-      <!-- Hero Header -->
-      <section class="admin-hero">
-        <div class="hero-content">
-          <div class="hero-badge-live">
-            <span class="pulse-dot"></span>
-            <span>Live Command &amp; Operations Mode</span>
+          <div class="cc-topbar-actions">
+            <div class="realtime-clock-pill" id="session-countdown-pill" title="1-Hour Security Session Countdown">
+              <span>⏳</span>
+              <span id="session-countdown" style="font-weight:700;font-family:'JetBrains Mono',monospace;">60:00</span>
+            </div>
+            <div class="realtime-clock-pill" title="Realtime Clock">
+              <span>🕒</span>
+              <span id="live-clock">--:--:--</span>
+            </div>
+            <button type="button" class="cc-btn" onclick="ccToggleTheme()" title="Switch Dark / Light Theme">
+              <span id="cc-theme-icon">☀️</span>
+              <span id="cc-theme-label">Light</span>
+            </button>
+            <button type="button" class="btn-launch-suite" id="btn-top-open-suite" title="Launch Live Database Command Suite">
+              <span>⚡</span>
+              <span>Data Suite</span>
+            </button>
+            <a href="index.html" target="_blank" class="cc-btn top-nav-link" title="Open Public Site">
+              <span>Live Site ↗</span>
+            </a>
+            <button type="button" class="btn-lock" id="btn-lock-session" title="End Session & Lock">
+              <span>🔒</span>
+              <span>Lock &amp; Exit</span>
+            </button>
           </div>
-          <h2>Central Administrator Hub</h2>
+        </header>
+
+        <main class="dashboard-wrapper">
+
+          <!-- Hero Header -->
+          <section class="admin-hero" id="cc-welcome-region">
+            <div class="hero-content">
+              <div class="hero-badge-live">
+                <span class="pulse-dot"></span>
+                <span>Live Command &amp; Operations Mode</span>
+              </div>
+              <h2>Welcome back, Admin — Command Center</h2>
           <p>Complete control panel for HarshGuruJi platform operations: upload &amp; update Store APKs/Games, respond
             to user inquiries, review contributor applications, and manage Universal Golden Tick verifications.</p>
 
@@ -4610,11 +4757,11 @@
               <span>🤖</span>
               <span>GuruAI Studio</span>
             </button>
-            <a href="admin-payments.html" class="hero-quick-btn"
-              style="border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); text-decoration:none; color:#fff;">
+            <button type="button" class="hero-quick-btn" onclick="ccOpenPaymentView('overview','payments','Payment Control Center')"
+              style="border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); color:#fff;">
               <span>💳</span>
               <span>Payment Control Center</span>
-            </a>
+            </button>
             <button type="button" class="hero-quick-btn" onclick="openMasterModal('store')">
               <span>🎮</span>
               <span>Store Studio</span>
@@ -5004,6 +5151,73 @@
         </article>
 
       </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTOR 4: PAYMENT CONTROL CENTER (ALL 13 VIEWS ON SINGLE PAGE)    -->
+      <!-- ================================================================= -->
+      <div class="section-headline" id="sec-payment-center-headline">
+        <h3>
+          <span>💳</span>
+          <span>Payment Control Center &amp; Revenue Operations (13 Views)</span>
+        </h3>
+      </div>
+
+      <section class="cc-sector-box" id="sector-payment-center">
+        <div class="cc-sector-header">
+          <div class="cc-sector-title-group">
+            <div class="cc-sector-icon">💳</div>
+            <div>
+              <h4 id="pageTitle" class="cc-sector-title">Overview</h4>
+              <p class="cc-sector-subtitle">Real-time GuruAI Payment, UTR Verification &amp; Entitlement Backend &bull; <span id="adminProfileEmail">harshguruji01@gmail.com</span></p>
+            </div>
+          </div>
+          <div class="cc-sector-actions">
+            <span id="lastSyncBadge" class="text-[11px]" style="color:var(--cc-muted);">Syncing...</span>
+            <button type="button" onclick="refreshDashboard()" class="cc-btn-outline">
+              <span>↻</span>
+              <span>Refresh</span>
+            </button>
+            <button type="button" onclick="exportRequestsCsv()" class="cc-btn-primary">
+              <span>⬇</span>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="cc-payment-subnav" aria-label="Payment Control Center Views">
+          <button type="button" data-view="overview" class="nav-btn active">📊 Overview</button>
+          <button type="button" data-view="requests" class="nav-btn">💳 Payment Requests <span id="navBadgeTotal" class="cc-nav-badge">0</span></button>
+          <button type="button" data-view="pending" class="nav-btn">⏳ Pending Verification <span id="navBadgePending" class="cc-nav-badge" style="color:var(--cc-warning);">0</span></button>
+          <button type="button" data-view="approved" class="nav-btn">✅ Approved Payments</button>
+          <button type="button" data-view="rejected" class="nav-btn">❌ Rejected Payments</button>
+          <button type="button" data-view="transactions" class="nav-btn">📑 All Transactions</button>
+          <button type="button" data-view="customers" class="nav-btn">👥 Customers</button>
+          <button type="button" data-view="plans" class="nav-btn">💎 Purchased Plans</button>
+          <button type="button" data-view="entitlements" class="nav-btn">🔐 AI Model Entitlements</button>
+          <button type="button" data-view="analytics" class="nav-btn">📈 Revenue Analytics</button>
+          <button type="button" data-view="emails" class="nav-btn">✉️ Email Notifications</button>
+          <button type="button" data-view="audit" class="nav-btn">🛡️ Audit Logs</button>
+          <button type="button" data-view="settings" class="nav-btn">⚙️ Settings</button>
+        </nav>
+
+        <div id="toastBanner" class="mb-4 hidden rounded-xl border px-4 py-3 text-xs font-semibold"></div>
+
+        <div id="mainContent">
+          <div class="glass rounded-2xl p-8 text-center text-sm" style="color:var(--cc-muted);">Loading GuruAI Payment Control Center...</div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTOR 5: UNIFIED STUDIOS WORKSPACE (ALL 9 STUDIOS INLINE)        -->
+      <!-- ================================================================= -->
+      <div class="section-headline" id="sec-studios-headline">
+        <h3>
+          <span>🎛️</span>
+          <span>Unified Ecosystem Studios (Store, GuruAI, NCERT Books, ChatBase, Site, Inquiries &amp; Golden Ticks)</span>
+        </h3>
+      </div>
+
+      <section id="sector-studios-slot"></section>
 
       <!-- SECTION: AI PAGE LIVE OPERATIONS & USER CHAT LIMITS BOX -->
       <div class="section-headline ai-section-headline" id="ai-control-box-section">
@@ -5418,7 +5632,9 @@
           </button>
         </div>
       </footer>
-    </main>
+        </main>
+      </div> <!-- /.cc-main -->
+    </div> <!-- /.cc-shell -->
   </div>
 
   <!-- FLOATING QUICK NAVIGATION & ACTION BAR -->
@@ -8783,14 +8999,14 @@
       reader.readAsDataURL(file);
     }
 
-    // Open Modal to Specific Tab
+    // Focus Inline Studio Sector to Specific Tab
     function openMasterModal(tabName) {
       const modal = document.getElementById('master-control-modal');
       if (!modal) return;
 
       switchMasterTab(tabName);
       modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
+      modal.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       // If data is empty, trigger fetch
       if (storeAppsData.length === 0 && booksData.length === 0 && messagesData.length === 0 && usersData.length === 0) {
@@ -8799,10 +9015,8 @@
     }
     window.openMasterModal = openMasterModal;
 
-    // Close Modal
+    // Reset Studio Focus
     function closeMasterModal() {
-      const modal = document.getElementById('master-control-modal');
-      if (modal) modal.classList.remove('active');
       document.body.style.overflow = '';
     }
     window.closeMasterModal = closeMasterModal;
@@ -13050,6 +13264,84 @@
     }
 
   </script>
+  <!-- Payment Verification Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-[2600] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl p-6 shadow-2xl" style="background:var(--cc-card);border:1px solid var(--cc-border-strong);">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Payment Verification Detail</span>
+          <h2 id="detailOrderId" class="mt-0.5 text-xl font-extrabold text-white mono"></h2>
+        </div>
+        <button type="button" onclick="closeModal('detailModal')" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-700">✕ Close</button>
+      </div>
+      <div id="detailBody" class="mt-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Payment Approve Confirmation Modal -->
+  <div id="approveModal" class="fixed inset-0 z-[2610] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass w-full max-w-lg rounded-2xl border-emerald-500/30 p-6 shadow-2xl" style="background:var(--cc-card);border:1px solid var(--cc-success-border);">
+      <h3 class="text-lg font-extrabold text-emerald-400">Approve Payment &amp; Activate Plan</h3>
+      <p class="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+        Please confirm that you have independently verified this payment using the official merchant transaction records.
+      </p>
+      <div id="approveSummary" class="mt-4 space-y-2 rounded-xl bg-slate-900/80 p-4 text-xs"></div>
+      <div class="mt-5 flex justify-end gap-3">
+        <button type="button" onclick="closeModal('approveModal')" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+        <button type="button" id="confirmApproveBtn" onclick="executeApprove()" class="rounded-xl bg-emerald-500 px-5 py-2 text-xs font-extrabold text-slate-950 hover:bg-emerald-400">
+          CONFIRM PAYMENT &amp; ACTIVATE PLAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Reject Confirmation Modal -->
+  <div id="rejectModal" class="fixed inset-0 z-[2610] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass w-full max-w-lg rounded-2xl border-rose-500/30 p-6 shadow-2xl" style="background:var(--cc-card);border:1px solid var(--cc-danger-border);">
+      <h3 class="text-lg font-extrabold text-rose-400">Reject Payment Submission</h3>
+      <div id="rejectSummary" class="mt-3 space-y-1.5 rounded-xl bg-slate-900/80 p-3.5 text-xs"></div>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300">Rejection Reason *</label>
+          <select id="rejectReasonSelect" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white">
+            <option value="Invalid UTR">Invalid UTR</option>
+            <option value="Transaction not found">Transaction not found</option>
+            <option value="Payment unsuccessful">Payment unsuccessful</option>
+            <option value="Incorrect payment amount">Incorrect payment amount</option>
+            <option value="Wrong merchant">Wrong merchant</option>
+            <option value="Transaction already used">Transaction already used</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300">Additional Explanation (Optional)</label>
+          <textarea id="rejectReasonExtra" rows="2" placeholder="Add details for audit trail and customer email..." class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"></textarea>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-3">
+        <button type="button" onclick="closeModal('rejectModal')" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+        <button type="button" id="confirmRejectBtn" onclick="executeReject()" class="rounded-xl bg-rose-500 px-5 py-2 text-xs font-extrabold text-white hover:bg-rose-400">
+          CONFIRM REJECTION
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Customer Profile Modal -->
+  <div id="customerModal" class="fixed inset-0 z-[2610] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-6 shadow-2xl" style="background:var(--cc-card);border:1px solid var(--cc-border-strong);">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Customer Profile</span>
+          <h3 id="customerModalName" class="text-lg font-extrabold text-white"></h3>
+        </div>
+        <button type="button" onclick="closeModal('customerModal')" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300">✕ Close</button>
+      </div>
+      <div id="customerModalBody" class="mt-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <script src="js/admin-payments.js"></script>
   <script src="loading-lines.js" defer></script>
 
 </body>

@@ -10,17 +10,30 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="command-center.css" />
+  <script src="command-center-ui.js" defer></script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #050814; color: #e2e8f0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--cc-bg, #0B1020); color: var(--cc-text, #F4F6FC); }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .glass { background: rgba(13, 19, 36, 0.78); backdrop-filter: blur(18px); border: 1px solid rgba(148, 163, 184, 0.14); }
-    .nav-btn.active { background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(139, 92, 246, 0.18)); border-color: rgba(56, 189, 248, 0.45); color: #fff; }
+    .glass { background: var(--cc-card, #151F35); border: 1px solid var(--cc-border, rgba(154,168,189,0.16)); box-shadow: var(--cc-shadow-md); }
+    #sidebar { background: var(--cc-sidebar, #10182B) !important; border-color: var(--cc-border) !important; }
+    .nav-btn { border: 1px solid transparent; color: var(--cc-text-secondary); transition: all 0.18s ease; }
+    .nav-btn:hover { background: var(--cc-surface, #1C2942) !important; border-color: var(--cc-border) !important; color: var(--cc-text) !important; }
+    .nav-btn.active { background: var(--cc-primary-soft, rgba(121,101,245,0.16)) !important; border-color: var(--cc-primary-border, rgba(121,101,245,0.45)) !important; color: var(--cc-text) !important; font-weight: 700; box-shadow: inset 3px 0 0 var(--cc-primary, #7965F5); }
+    #mainContent button, #detailBody button { margin: 3px 4px; border-radius: 10px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    #mainContent button:hover, #detailBody button:hover { transform: translateY(-1px); }
+    #mainContent table td button { min-height: 32px; padding: 5px 11px; font-weight: 600; }
+    html[data-theme="light"] .text-white { color: #0F172A !important; }
+    html[data-theme="light"] .text-slate-200, html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
+    html[data-theme="light"] .text-slate-400 { color: #5B6B82 !important; }
+    html[data-theme="light"] header { background: rgba(255,255,255,0.92) !important; border-color: rgba(15,23,42,0.1) !important; }
+    html[data-theme="light"] .bg-slate-900\/80, html[data-theme="light"] .bg-slate-950 { background: #F1F5F9 !important; color: #0F172A !important; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-500/30">
-  <div class="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.12),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(139,92,246,0.12),transparent_42%)]"></div>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30">
+  <div class="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_left,rgba(121,101,245,0.12),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(77,155,255,0.10),transparent_42%)]"></div>
 
   <div class="relative flex min-h-screen">
     <!-- Mobile Sidebar Backdrop -->
@@ -103,20 +116,24 @@
     <!-- Main Area -->
     <div class="flex min-w-0 flex-1 flex-col">
       <!-- Top Bar -->
-      <header class="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/80 bg-[#050814]/85 px-4 py-3.5 backdrop-blur-xl sm:px-6">
+      <header class="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 bg-[#0B1020]/90 px-4 py-3.5 backdrop-blur-xl sm:px-6">
         <div class="flex items-center gap-3">
-          <button onclick="toggleSidebar(true)" class="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-sm text-slate-200 lg:hidden">☰</button>
+          <button onclick="toggleSidebar(true)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-slate-200 lg:hidden">☰</button>
           <div>
             <h1 id="pageTitle" class="text-base font-bold text-white sm:text-lg">Overview</h1>
             <p class="text-[11px] text-slate-400">Real-time GuruAI Payment, UTR Verification &amp; Entitlement Backend</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2.5">
           <span id="lastSyncBadge" class="hidden text-[11px] text-slate-400 sm:inline">Syncing...</span>
-          <button onclick="refreshDashboard()" class="rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20">
+          <button type="button" onclick="ccToggleTheme()" class="cc-btn" title="Switch Dark / Light Theme">
+            <span id="cc-theme-icon">☀️</span>
+            <span id="cc-theme-label">Light</span>
+          </button>
+          <button onclick="refreshDashboard()" class="cc-btn-outline">
             ↻ Refresh
           </button>
-          <button onclick="exportRequestsCsv()" class="rounded-xl border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-300 hover:bg-violet-500/20">
+          <button onclick="exportRequestsCsv()" class="cc-btn-primary">
             ⬇ Export CSV
           </button>
         </div>
