@@ -677,7 +677,94 @@
     if (window.showMasterToast) window.showMasterToast('Donation UPI & Page settings saved!', 'success');
   };
 
+  /* ==========================================================================
+     GURUMUSIC AD-FREE SUBSCRIPTIONS DESK (music.webguruji.online)
+     ========================================================================== */
+  var GM_ADFREE_LEDGER_EMAIL = 'gm_adfree_ledger@webguruji.online';
+  var gmAdFreeList = [];
+
+  window.loadAdminMusicAdFree = async function (toastFlag) {
+    try {
+      if (!window.supabaseClient) return;
+      var res = await window.supabaseClient.from('user_ai_limits').select('plan_name').eq('email', GM_ADFREE_LEDGER_EMAIL).maybeSingle();
+      if (res && res.data && res.data.plan_name) {
+        gmAdFreeList = JSON.parse(res.data.plan_name) || [];
+      }
+      if (toastFlag && window.showMasterToast) window.showMasterToast('GuruMusic Ad-Free orders synced!', 'info');
+    } catch (e) {}
+    window.renderAdminMusicAdFree();
+  };
+
+  window.renderAdminMusicAdFree = function () {
+    var tbody = document.getElementById('adm-gm-adfree-tbody');
+    if (!tbody) return;
+    if (!gmAdFreeList.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.25rem;color:var(--cc-muted);">No GuruMusic Ad-Free purchases yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = gmAdFreeList.map(function (x) {
+      var stColor = x.status === 'Active' ? 'var(--cc-success)' : (x.status === 'Rejected' ? 'var(--cc-danger)' : 'var(--cc-warning)');
+      var safeRef = String(x.txRef || '').replace(/'/g, "\\'");
+      var isFinalized = (x.status === 'Active' || x.status === 'Rejected');
+      var actions = isFinalized
+        ? '<span style="font-size:0.74rem;font-weight:700;color:' + stColor + ';padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.04);">' + (x.status === 'Active' ? '✓ Active' : '✕ Rejected') + '</span>'
+        : '<button type="button" onclick="updateAdminMusicAdFreeStatus(\'' + safeRef + '\',\'Active\')" style="background:var(--cc-success-soft);color:var(--cc-success);border:1px solid var(--cc-success-border);">✓ Approve</button>' +
+          '<button type="button" onclick="updateAdminMusicAdFreeStatus(\'' + safeRef + '\',\'Rejected\')" style="background:var(--cc-danger-soft);color:var(--cc-danger);border:1px solid var(--cc-danger-border);">✕ Reject</button>';
+      return '<tr>' +
+        '<td style="font-family:JetBrains Mono,monospace;font-size:0.78rem;">' + (x.txRef || '—') + '</td>' +
+        '<td>' + (x.email || '—') + '</td>' +
+        '<td><strong>₹' + Number(x.amount || 0) + '</strong> (' + (x.durationLabel || '') + ')</td>' +
+        '<td style="font-family:JetBrains Mono,monospace;font-size:0.78rem;">' + (x.utr || '—') + '</td>' +
+        '<td><strong style="color:' + stColor + ';font-size:0.78rem;">' + x.status + '</strong></td>' +
+        '<td style="text-align:right;white-space:nowrap;">' + actions + '</td>' +
+      '</tr>';
+    }).join('');
+  };
+
+  window.updateAdminMusicAdFreeStatus = async function (txRef, newStatus) {
+    var target = gmAdFreeList.find(function (x) { return x.txRef === txRef; });
+    if (!target) return;
+    if (target.status === 'Active' || target.status === 'Rejected') {
+      if (window.showMasterToast) window.showMasterToast('Order ' + txRef + ' is already finalized (' + target.status + ').', 'warning');
+      return;
+    }
+    if (!confirm('Mark GuruMusic Ad-Free order ' + txRef + ' (' + target.email + ') as ' + newStatus + '?')) return;
+
+    var now = new Date();
+    var exp = new Date(now.getTime() + (Number(target.days) || 28) * 86400000).toISOString();
+    target.status = newStatus;
+    if (newStatus === 'Active') {
+      target.activatedAt = now.toISOString();
+      target.expiresAt = exp;
+    }
+
+    if (window.supabaseClient) {
+      await window.supabaseClient.from('user_ai_limits').upsert({
+        email: 'gm_adfree:' + String(target.email || '').trim().toLowerCase(),
+        plan_name: JSON.stringify(target),
+        max_requests: Number(target.days) || 28,
+        context_limit: Number(target.amount) || 99,
+        is_active: newStatus === 'Active',
+        updated_at: now.toISOString()
+      }, { onConflict: 'email' });
+
+      await window.supabaseClient.from('user_ai_limits').upsert({
+        email: GM_ADFREE_LEDGER_EMAIL,
+        plan_name: JSON.stringify(gmAdFreeList),
+        max_requests: gmAdFreeList.length,
+        context_limit: 9999,
+        is_active: true,
+        updated_at: now.toISOString()
+      }, { onConflict: 'email' });
+    }
+    window.renderAdminMusicAdFree();
+    if (window.showMasterToast) window.showMasterToast('GuruMusic Ad-Free order ' + txRef + ' marked ' + newStatus + '!', 'success');
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
-    setTimeout(function () { window.loadAdminDonations(false); }, 1100);
+    setTimeout(function () {
+      window.loadAdminDonations(false);
+      window.loadAdminMusicAdFree(false);
+    }, 1100);
   });
 })();
